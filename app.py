@@ -38,4 +38,11 @@ ax.set_xlabel("Journal")
 ax.set_ylabel("Number of Papers")
 st.pyplot(fig)
 
-#
+# Top Publishers
+top_publishers = filtered_data['authors'].value_counts().head(10)
+fig, ax = plt.subplots()
+top_publishers.plot(kind='bar', ax=ax)
+ax.set_title("Top 10 Publishers")
+ax.set_xlabel("Publisher")
+ax.set_ylabel("Number of Papers")
+st.pyplot(fig)
